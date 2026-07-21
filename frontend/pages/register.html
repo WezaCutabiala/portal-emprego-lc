@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Criar Conta - Portal de Emprego</title>
+
+    <link rel="stylesheet"
+          href="../css/register.css">
+
+</head>
+
+<body>
+
+<header class="register-navbar">
+
+    <div class="logo">
+
+        Portal de Emprego
+
+    </div>
+
+    <a href="login.html"
+       class="login-link">
+
+        Já tenho uma conta
+        <strong>Entrar</strong>
+
+    </a>
+
+</header>
+
+
+<main>
+
+
+<section class="hero-section">
+
+    <div class="hero-content">
+
+        <span class="hero-label">
+
+            O seu próximo passo começa aqui
+
+        </span>
+
+        <h1>
+
+            Conectamos talentos
+            a novas oportunidades.
+
+        </h1>
+
+        <p>
+
+            Crie a sua conta gratuitamente e faça parte
+            de uma plataforma criada para aproximar
+            candidatos e empresas.
+
+        </p>
+
+        <div class="hero-features">
+
+            <div>
+
+                <strong>Para candidatos</strong>
+
+                <span>
+
+                    Apresente o seu perfil profissional
+                    e seja encontrado por empresas.
+
+                </span>
+
+            </div>
+
+            <div>
+
+                <strong>Para empresas</strong>
+
+                <span>
+
+                    Encontre profissionais adequados
+                    às necessidades da sua organização.
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-image">
+
+        <img
+            src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=80"
+            alt="Profissionais numa reunião">
+
+    </div>
+
+</section>
+
+
+<section class="register-section">
+
+    <div class="register-card">
+
+        <div class="register-header">
+
+            <h2>
+
+                Crie a sua conta
+
+            </h2>
+
+            <p>
+
+                Escolha como pretende utilizar o Portal de Emprego.
+
+            </p>
+
+        </div>
+
+
+        <div class="role-tabs">
+
+            <button
+                type="button"
+                id="candidateTab"
+                class="role-tab active">
+
+                Sou Candidato
+
+            </button>
+
+
+            <button
+                type="button"
+                id="employerTab"
+                class="role-tab">
+
+                Sou Empresa
+
+            </button>
+
+        </div>
+
+
+        <div
+            id="message"
+            class="message">
+
+        </div>
+
+
+        <!-- FORMULÁRIO CANDIDATO -->
+
+        <form
+            id="candidateForm"
+            class="register-form">
+
+            <input
+                type="hidden"
+                name="role"
+                value="CANDIDATE">
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="candidateFirstName">
+
+                        Nome
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="candidateFirstName"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="candidateLastName">
+
+                        Apelido
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="candidateLastName"
+                        required>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="candidateEmail">
+
+                    Email
+
+                </label>
+
+                <input
+                    type="email"
+                    id="candidateEmail"
+                    required>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="candidatePassword">
+
+                        Palavra-passe
+
+                    </label>
+
+                    <input
+                        type="password"
+                        id="candidatePassword"
+                        minlength="6"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="candidateConfirmPassword">
+
+                        Confirmar palavra-passe
+
+                    </label>
+
+                    <input
+                        type="password"
+                        id="candidateConfirmPassword"
+                        minlength="6"
+                        required>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="register-button">
+
+                Criar Conta de Candidato
+
+            </button>
+
+        </form>
+
+
+        <!-- FORMULÁRIO EMPRESA -->
+
+        <form
+            id="employerForm"
+            class="register-form hidden">
+
+            <input
+                type="hidden"
+                name="role"
+                value="EMPLOYER">
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="employerFirstName">
+
+                        Nome do Responsável
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="employerFirstName"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="employerLastName">
+
+                        Apelido
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="employerLastName"
+                        required>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="employerEmail">
+
+                    Email profissional
+
+                </label>
+
+                <input
+                    type="email"
+                    id="employerEmail"
+                    required>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="employerPassword">
+
+                        Palavra-passe
+
+                    </label>
+
+                    <input
+                        type="password"
+                        id="employerPassword"
+                        minlength="6"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="employerConfirmPassword">
+
+                        Confirmar palavra-passe
+
+                    </label>
+
+                    <input
+                        type="password"
+                        id="employerConfirmPassword"
+                        minlength="6"
+                        required>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="register-button">
+
+                Criar Conta de Empresa
+
+            </button>
+
+        </form>
+
+
+        <div class="login-footer">
+
+            Já tens uma conta?
+
+            <a href="login.html">
+
+                Entrar agora
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<script src="../js/api.js"></script>
+
+<script src="../js/register.js"></script>
+
+</body>
+
+</html>

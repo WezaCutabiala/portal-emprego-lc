@@ -1,0 +1,35 @@
+node_modules
+# Keep environment variables out of version control
+.env
+
+/generated/prisma
+
+dist
+
+coverage
+
+.vscode/settings.json
+
+# Dependências
+node_modules/
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/*
+!.vscode/settings.json
+
+# Prisma
+prisma/*.db
+prisma/*.db-journal

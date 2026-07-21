@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Perfil - Portal de Emprego</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <h1>Portal de Emprego</h1>
+        <div class="user-info">
+            <span id="welcomeMessage">Bem-vindo</span>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- SIDEBAR -->
+<aside class="sidebar">
+
+    <nav>
+
+        <ul id="sidebarMenu">
+
+        </ul>
+
+    </nav>
+
+</aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="content">
+            <div class="card">
+                <h2>O Meu Perfil de Candidato</h2>
+                <p>Mantenha os seus dados atualizados para que os recrutadores o possam encontrar.</p>
+                
+<form id="profileForm" class="profile-form">
+    <!-- DADOS DA TABELA USER (HERDADOS / APENAS LEITURA NA COMPONENTIZAÇÃO DE CANDIDATO) -->
+    <h3 class="section-title">Dados de Conta</h3>
+    <div class="form-group-row">
+        <div class="form-group">
+            <label for="firstName">Nome</label>
+            <input type="text" id="firstName" disabled>
+        </div>
+        <div class="form-group">
+            <label for="lastName">Apelido</label>
+            <input type="text" id="lastName" disabled>
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" disabled>
+    </div>
+
+    <!-- ATRIBUTOS COMPLETOS DO MODELO CANDIDATE -->
+    <h3 class="section-title">Informações Pessoais e de Contacto</h3>
+    <div class="form-group-row">
+        <div class="form-group">
+            <label for="phone">Telefone</label>
+            <input type="text" id="phone" placeholder="Ex: 923000000">
+        </div>
+        <div class="form-group">
+            <label for="birthDate">Data de Nascimento</label>
+            <input type="date" id="birthDate">
+        </div>
+    </div>
+
+    <div class="form-group-row">
+        <div class="form-group">
+            <label for="gender">Género</label>
+            <select id="gender">
+                <option value="">Selecione...</option>
+                <option value="Masculino">Masculino</option>
+                <option value="Feminino">Feminino</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="province">Província</label>
+            <input type="text" id="province" placeholder="Ex: Luanda">
+        </div>
+    </div>
+
+    <div class="form-group-row">
+        <div class="form-group">
+            <label for="municipality">Município</label>
+            <input type="text" id="municipality" placeholder="Ex: Belas">
+        </div>
+        <div class="form-group">
+            <label for="address">Endereço / Rua</label>
+            <input type="text" id="address" placeholder="Ex: Centralidade do Kilamba, Bloco X">
+        </div>
+    </div>
+
+    <h3 class="section-title">Perfil Profissional</h3>
+    <div class="form-group">
+        <label for="professionalSummary">Resumo Profissional (Biografia)</label>
+        <textarea id="professionalSummary" rows="5" placeholder="Descreve as tuas principais competências e experiências profissionais..."></textarea>
+    </div>
+
+    <div class="form-group-row alignment-fix">
+        <div class="form-group checkbox-group">
+            <input type="checkbox" id="availability" checked>
+            <label for="availability">Estou disponível para o mercado de trabalho</label>
+        </div>
+        <div class="form-group">
+            <label for="profilePhoto">URL da Foto de Perfil</label>
+            <input type="text" id="profilePhoto" placeholder="Ex: https://link-da-imagem.com">
+        </div>
+    </div>
+</form>
+    <hr>
+
+<h3 class="section-title">Formação Académica</h3>
+
+<form id="educationForm">
+
+    <div class="form-group-row">
+
+        <div class="form-group">
+            <label>Instituição</label>
+            <input type="text" id="institution" required>
+        </div>
+
+        <div class="form-group">
+            <label>Curso</label>
+            <input type="text" id="course" required>
+        </div>
+
+    </div>
+
+    <div class="form-group-row">
+
+        <div class="form-group">
+            <label>Grau</label>
+            <input type="text" id="degree" required>
+        </div>
+
+        <div class="form-group">
+            <label>Em curso?</label>
+
+            <select id="current">
+
+                <option value="false">Não</option>
+
+                <option value="true">Sim</option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+    <div class="form-group-row">
+
+        <div class="form-group">
+            <label>Início</label>
+            <input type="date" id="startDate">
+        </div>
+
+        <div class="form-group">
+            <label>Fim</label>
+            <input type="date" id="endDate">
+        </div>
+
+    </div>
+
+    <div class="form-group">
+
+        <label>Descrição</label>
+
+        <textarea id="educationDescription"></textarea>
+
+    </div>
+
+<input type="hidden" id="educationId">
+
+<button
+    type="submit"
+    class="btn-submit"
+    id="educationButton">
+
+    Adicionar Formação
+
+</button>
+</form>
+
+<hr>
+
+<h3 class="section-title">
+
+Experiência Profissional
+
+</h3>
+
+<form id="experienceForm">
+
+<input type="hidden" id="experienceId">
+
+<div class="form-group-row">
+
+<div class="form-group">
+
+<label>Empresa</label>
+
+<input id="company">
+
+</div>
+
+<div class="form-group">
+
+<label>Cargo</label>
+
+<input id="position">
+
+</div>
+
+</div>
+
+<div class="form-group-row">
+
+<div class="form-group">
+
+<label>Início</label>
+
+<input type="date" id="experienceStartDate">
+
+</div>
+
+<div class="form-group">
+
+<label>Fim</label>
+
+<input type="date" id="experienceEndDate">
+
+</div>
+
+</div>
+
+<div class="form-group">
+
+<label>Descrição</label>
+
+<textarea id="experienceDescription"></textarea>
+
+</div>
+
+<button
+
+class="btn-submit"
+
+id="experienceButton"
+
+type="submit">
+
+Adicionar Experiência
+
+</button>
+
+</form>
+
+<br>
+
+<div id="experienceList"></div>
+
+<br>
+
+<div id="educationList"></div>
+
+    <button type="submit" class="btn-submit">Guardar Perfil de Candidato</button>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="../js/api.js"></script>
+
+    <script src="../js/session.js"></script>
+
+    <script src="../js/menu.js"></script>
+    
+    <script src="../js/candidate.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+
+<html lang="pt">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Pesquisar Candidatos</title>
+
+<link rel="stylesheet" href="../css/style.css">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <h1>Portal de Emprego</h1>
+
+    <div id="welcomeMessage"></div>
+
+</header>
+
+<div class="main-container">
+
+<aside class="sidebar">
+
+<nav>
+
+<ul id="sidebarMenu">
+
+</ul>
+
+</nav>
+
+</aside>
+
+<main class="content">
+
+<div class="card">
+
+<h2>Pesquisar Candidatos</h2>
+
+<div class="form-group">
+
+    <label>Nome</label>
+
+    <input id="nameFilter">
+
+</div>
+
+<div class="form-group">
+
+    <label>Email</label>
+
+    <input id="emailFilter">
+
+</div>
+
+<div class="form-group">
+
+    <label>Telefone</label>
+
+    <input id="phoneFilter">
+
+</div>
+
+<div class="form-group-row">
+
+    <div class="form-group">
+
+        <label>Província</label>
+
+        <input id="provinceFilter">
+
+    </div>
+
+    <div class="form-group">
+
+        <label>Município</label>
+
+        <input id="municipalityFilter">
+
+    </div>
+
+</div>
+
+<div class="form-group-row">
+
+    <div class="form-group">
+
+        <label>Curso</label>
+
+        <input id="courseFilter">
+
+    </div>
+
+    <div class="form-group">
+
+        <label>Instituição</label>
+
+        <input id="institutionFilter">
+
+    </div>
+
+</div>
+
+<div class="form-group-row">
+
+    <div class="form-group">
+
+        <label>Género</label>
+
+        <select id="genderFilter">
+
+            <option value="">Todos</option>
+
+            <option>Masculino</option>
+
+            <option>Feminino</option>
+
+        </select>
+
+    </div>
+
+    <div class="form-group">
+
+        <label>Disponível</label>
+
+        <select id="availabilityFilter">
+
+            <option value="">Todos</option>
+
+            <option value="true">Sim</option>
+
+            <option value="false">Não</option>
+
+        </select>
+
+    </div>
+
+</div>
+<button
+
+class="btn-submit"
+
+id="searchButton">
+
+Pesquisar
+
+</button>
+
+<br><br>
+
+<div id="candidateList"></div>
+
+</div>
+
+</main>
+
+<script src="../js/api.js"></script>
+
+<script src="../js/session.js"></script>
+
+<script src="../js/menu.js"></script>
+
+<script src="../js/employer-search.js"></script>
+
+
+
+</body>
+
+</html>
