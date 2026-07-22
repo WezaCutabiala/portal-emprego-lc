@@ -2,60 +2,225 @@ const service = require("../services/adminService");
 
 const Response = require("../utils/response");
 
-class AdminController{
+class AdminController {
 
-async dashboard(req,res){
+    async dashboard(req, res) {
 
-    const data = await service.dashboard();
+        try {
+
+            const data = await service.dashboard();
+
+            return Response.success(
+                res,
+                "Loaded.",
+                data
+            );
+
+        } catch (error) {
+
+            console.error("ERRO DASHBOARD ADMIN:", error);
+
+            return Response.error(
+                res,
+                error.message
+            );
+
+        }
+
+    }
+
+
+    async getUsers(req, res) {
+
+        try {
+
+            console.log("QUERY:", req.query);
+
+            const search =
+                req.query.search || "";
+
+            const users =
+                await service.searchUsers(search);
+
+            return Response.success(
+
+                res,
+
+                "Users loaded.",
+
+                users
+
+            );
+
+        } catch (error) {
+
+            console.error(
+                "ERRO AO PESQUISAR UTILIZADORES:",
+                error
+            );
+
+            return Response.error(
+
+                res,
+
+                error.message
+
+            );
+
+        }
+
+    }
+
+    async getCandidate(req, res) {
+
+    const candidate =
+        await service.getCandidateByUserId(
+            req.params.id
+        );
 
     return Response.success(
 
         res,
 
-        "Loaded.",
+        "Candidate loaded.",
 
-        data
+        candidate
 
     );
 
 }
 
-async deleteCandidate(req,res){
+async getCompany(req, res) {
 
-    await service.deleteCandidate(
-
-        req.params.id
-
-    );
+    const company =
+        await service.getCompanyByUserId(
+            req.params.id
+        );
 
     return Response.success(
 
         res,
 
-        "Candidate removed."
+        "Company loaded.",
+
+        company
 
     );
 
 }
 
-async deleteEmployer(req,res){
 
-    await service.deleteEmployer(
+    async updateStatus(req, res) {
 
-        req.params.id
+        try {
 
-    );
+            const id =
+                Number(req.params.id);
 
-    return Response.success(
+            const { status } =
+                req.body;
 
-        res,
+            const user =
+                await service.updateStatus(
 
-        "Employer removed."
+                    id,
 
-    );
+                    status
+
+                );
+
+            return Response.success(
+
+                res,
+
+                "Status updated.",
+
+                user
+
+            );
+
+        } catch (error) {
+
+            console.error(
+                "ERRO AO ALTERAR STATUS:",
+                error
+            );
+
+            return Response.error(
+
+                res,
+
+                error.message
+
+            );
+
+        }
+
+    }
+
+
+    async deleteCandidate(req, res) {
+
+        try {
+
+            await service.deleteCandidate(
+                req.params.id
+            );
+
+            return Response.success(
+
+                res,
+
+                "Candidate removed."
+
+            );
+
+        } catch (error) {
+
+            return Response.error(
+
+                res,
+
+                error.message
+
+            );
+
+        }
+
+    }
+
+
+    async deleteEmployer(req, res) {
+
+        try {
+
+            await service.deleteEmployer(
+                req.params.id
+            );
+
+            return Response.success(
+
+                res,
+
+                "Employer removed."
+
+            );
+
+        } catch (error) {
+
+            return Response.error(
+
+                res,
+
+                error.message
+
+            );
+
+        }
+
+    }
 
 }
 
-}
-
-module.exports = new AdminController();
+module.exports =
+    new AdminController();

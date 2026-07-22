@@ -1,32 +1,40 @@
-const service=require("../services/companyService");
+const service = require("../services/companyService");
 
-const Response=require("../utils/response");
+const Response = require("../utils/response");
 
-class CompanyController{
+class CompanyController {
 
-    async get(req,res){
+    async get(req, res) {
 
-        try{
+        try {
 
-            const company=await service.getCompany(req.user.id);
+            const company = await service.getCompany(
+                req.user.id
+            );
 
-            return Response.success(res,"Loaded.",company);
+            return Response.success(
+                res,
+                "Loaded.",
+                company
+            );
 
-        }
+        } catch (error) {
 
-        catch(error){
-
-            return Response.error(res,error.message);
+            return Response.error(
+                res,
+                error.message
+            );
 
         }
 
     }
 
-    async save(req,res){
 
-        try{
+    async save(req, res) {
 
-            const company=await service.save(
+        try {
+
+            const company = await service.save(
 
                 req.user.id,
 
@@ -44,9 +52,42 @@ class CompanyController{
 
             );
 
+        } catch (error) {
+
+            return Response.error(
+
+                res,
+
+                error.message
+
+            );
+
         }
 
-        catch(error){
+    }
+
+
+    async getById(req, res) {
+
+        try {
+
+            const company = await service.getById(
+
+                Number(req.params.id)
+
+            );
+
+            return Response.success(
+
+                res,
+
+                "Company loaded.",
+
+                company
+
+            );
+
+        } catch (error) {
 
             return Response.error(
 
@@ -62,4 +103,5 @@ class CompanyController{
 
 }
 
-module.exports=new CompanyController();
+
+module.exports = new CompanyController();

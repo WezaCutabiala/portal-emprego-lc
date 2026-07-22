@@ -32,6 +32,13 @@ class CompanyService{
 
     }
 
+
+    async getById(id) {
+
+    return repository.findById(id);
+
+}
+
 }
 
 module.exports=new CompanyService();

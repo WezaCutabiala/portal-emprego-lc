@@ -1,47 +1,53 @@
-const repository = require("../repositories/adminRepository");
+const repository =
+    require("../repositories/adminRepository");
 
-class AdminService{
 
-async dashboard(){
+class AdminService {
 
-    return{
 
-        candidates:
+    async getCandidateByUserId(userId) {
 
-        await repository.countCandidates(),
-
-        companies:
-
-        await repository.countCompanies(),
-
-        interviews:
-
-        await repository.countInterviews(),
-
-        candidateList:
-
-        await repository.listCandidates(),
-
-        employerList:
-
-        await repository.listEmployers()
-
-    };
+    return repository.getCandidateByUserId(userId);
 
 }
 
-deleteCandidate(id){
+async getCompanyByUserId(userId) {
 
-    return repository.deleteCandidate(id);
-
-}
-
-deleteEmployer(id){
-
-    return repository.deleteEmployer(id);
+    return repository.getCompanyByUserId(userId);
 
 }
 
+
+    async searchUsers(search) {
+
+        return repository.searchUsers(search);
+
+    }
+
+
+    async updateStatus(id, status) {
+
+        return repository.updateStatus(
+
+            id,
+
+            status
+
+        );
+
+    }
+
+
+
+    async deleteUser(id) {
+
+        return repository.deleteUser(id);
+
+    }
+
+
 }
 
-module.exports = new AdminService();
+
+module.exports =
+    new AdminService();

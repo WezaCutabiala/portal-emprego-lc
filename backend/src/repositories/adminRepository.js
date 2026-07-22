@@ -1,72 +1,157 @@
 const prisma = require("../config/prisma");
 
-class AdminRepository{
+class AdminRepository {
 
-countCandidates(){
+async searchUsers(search = "") {
+    console.log("SEARCH:", search);
 
-    return prisma.candidate.count();
+    // 1. Procura todos os utilizadores que correspondem à pesquisa
+    const rawUsers = await prisma.user.findMany({
+        where: {
+            OR: [
+                { firstName: { contains: search } },
+                { lastName: { contains: search } },
+                { email: { contains: search } }
+            ],
+            role: {
+                in: ["CANDIDATE", "EMPLOYER"]
+            }
+        },
+        include: {
+            candidate: {
+                include: {
+                    educations: true,
+                    experiences: true
+                }
+            },
+            company: true
+        },
+        orderBy: {
+            firstName: "asc"
+        }
+    });
 
+    // 2. Filtra e molda a lista apenas para os CANDIDATOS
+    const candidates = rawUsers
+        .filter(user => user.role === "CANDIDATE")
+        .map(user => ({
+            id: user.id,
+            firstName: user.firstName,
+            lastName: user.lastName,
+            email: user.email,
+            status: user.status,
+            role: user.role
+            // Opcional: se o frontend precisar do ID do candidato em vez do id do user:
+            // candidateId: user.candidate?.id 
+        }));
+
+    // 3. Filtra e molda a lista apenas para as EMPRESAS
+    const companies = rawUsers
+        .filter(user => user.role === "EMPLOYER")
+        .map(user => ({
+            id: user.id,
+            firstName: user.firstName,
+            lastName: user.lastName,
+            email: user.email,
+            status: user.status,
+            role: user.role
+        }));
+
+    // 4. Devolve o formato exato esperado pelo frontend: result.data.candidates e result.data.companies
+    return {
+        candidates,
+        companies
+    };
 }
 
-countCompanies(){
+    async updateStatus(id, status) {
 
-    return prisma.company.count();
+        return await prisma.user.update({
 
-}
+            where: {
+                id: Number(id)
+            },
 
-countInterviews(){
+            data: {
+                status
+            }
 
-    return prisma.interview.count();
+        });
 
-}
+    }
 
-listCandidates(){
+async getCandidateByUserId(userId) {
 
-    return prisma.candidate.findMany({
+    return await prisma.candidate.findUnique({
 
-        include:{
-            user:true
+        where: {
+
+            userId: Number(userId)
+
+        },
+
+        include: {
+
+            user: {
+
+                select: {
+
+                    firstName: true,
+
+                    lastName: true,
+
+                    email: true,
+
+                    status: true
+
+                }
+
+            },
+
+            educations: true,
+
+            experiences: true
+
         }
 
     });
 
 }
 
-listEmployers(){
+async getCompanyByUserId(userId) {
 
-    return prisma.user.findMany({
+    return await prisma.company.findUnique({
 
-        where:{
-            role:"EMPLOYER"
+        where: {
+
+            userId: Number(userId)
+
+        },
+
+        include: {
+
+            user: {
+
+                select: {
+
+                    firstName: true,
+
+                    lastName: true,
+
+                    email: true,
+
+                    status: true
+
+                }
+
+            }
+
         }
 
     });
 
 }
 
-deleteCandidate(id){
-
-    return prisma.user.delete({
-
-        where:{
-            id:Number(id)
-        }
-
-    });
-
-}
-
-deleteEmployer(id){
-
-    return prisma.user.delete({
-
-        where:{
-            id:Number(id)
-        }
-
-    });
-
-}
 
 }
 

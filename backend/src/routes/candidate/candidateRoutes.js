@@ -51,7 +51,7 @@ router.get(
 
 authenticate,
 
-authorize(ROLES.EMPLOYER),
+authorize(ROLES.EMPLOYER, ROLES.ADMIN),
 
 candidateController.get
 

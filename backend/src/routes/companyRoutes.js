@@ -34,4 +34,20 @@ controller.save
 
 );
 
+router.get(
+
+    "/:id",
+
+    authenticate,
+
+    authorize(
+
+        ROLES.ADMIN
+
+    ),
+
+    controller.getById
+
+);
+
 module.exports=router;
